@@ -76,8 +76,6 @@
     - server-key.pem
   notify:
     - restart kube-apiserver
-    - restart kube-controller-manager
-    - restart kube-scheduler
 
 - name: 分发token文件
   copy:
