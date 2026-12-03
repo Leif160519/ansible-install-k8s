@@ -4,6 +4,9 @@
     dest: /etc/yum.repos.d/docker-ce.repo
     mode: 0644
 
+- yum:
+    update_cache: true
+
 - package:
     name: "{{ item }}"
     state: latest

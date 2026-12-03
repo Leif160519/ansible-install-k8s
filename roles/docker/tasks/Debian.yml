@@ -1,4 +1,7 @@
 ---
+- apt:
+    update_cache: true
+
 - package:
     name: "{{ item }}"
     state: latest

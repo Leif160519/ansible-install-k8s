@@ -1,14 +1,20 @@
 global_defs {
-    router_id {{ nodename }}
+    router_id {{ node_name }}
 }
 
 vrrp_instance VI_MFS {
     state BACKUP
     interface {{ nic }}
-    virtual_router_id 120
+    virtual_router_id {{ inventory_hostname.split('.')[-2] }}
     priority {{ inventory_hostname.split('.')[-1] }}
     advert_int 1
     nopreempt
+    unicast_src_ip {{ inventory_hostname }}
+    unicast_peer {
+{% for host in groups['master'] if host != inventory_hostname %}
+        {{ hostvars[host]['inventory_hostname'] }}
+{% endfor %}
+    }
     authentication {
         auth_type PASS
         auth_pass 0360

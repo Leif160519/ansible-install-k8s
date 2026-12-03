@@ -207,18 +207,16 @@
   register: kubecolor
 
 - name: 下载kubecolor色彩增强利器
-  get_url:
-    url: "{{ kubecolor_url }}"
+  unarchive:
+    src: "{{ kubecolor_url }}"
     dest: "{{ k8s_work_dir }}/bin"
     owner: root
     group: root
     mode: u+x
-  when: kubecolor.stat.exists == false
-
-- name: 重命名kubecolor二进制文件
-  shell: mv {{ k8s_work_dir }}/bin/kubecolor* {{ k8s_work_dir }}/bin/kubecolor
-  ignore_errors: true
-  when: kubecolor.stat.exists == false
+    remote_src: true
+    creates: "{{ k8s_work_dir }}/bin/kubecolor"
+    include:
+      - kubecolor
 
 - name: 创建kubecolor二进制文件软连接
   file:
