@@ -4,3 +4,9 @@
     name: docker
     state: restarted
     enabled: true
+
+- name: restart cri-dockerd service
+  service:
+    name: cri-dockerd
+    state: restarted
+    enabled: true

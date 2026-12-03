@@ -47,6 +47,7 @@
   template:
     dest: /lib/systemd/system/cri-dockerd.service
     src: cri-dockerd.service.j2
+  notify: restart cri-dockerd service
 
 - name: 启动cri-dockerd
   service:

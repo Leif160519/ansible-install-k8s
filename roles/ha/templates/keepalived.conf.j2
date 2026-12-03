@@ -11,7 +11,7 @@ vrrp_instance VI_MFS {
     nopreempt
     unicast_src_ip {{ inventory_hostname }}
     unicast_peer {
-{% for host in groups['master'] if host != inventory_hostname %}
+{% for host in groups['lb'] if host != inventory_hostname %}
         {{ hostvars[host]['inventory_hostname'] }}
 {% endfor %}
     }
