@@ -77,6 +77,9 @@
     - restart kubelet
     - restart kube-proxy
 
+- name: 立即触发重启相关服务
+  meta: flush_handlers
+
 - name: 分发k8s配置文件
   template:
     src: "{{ item }}"
@@ -92,6 +95,9 @@
     - restart kubelet
     - restart kube-proxy
 
+- name: 立即触发重启相关服务
+  meta: flush_handlers
+
 - name: 分发service文件
   template:
     src: "{{ item }}"
@@ -102,6 +108,9 @@
   notify:
     - restart kubelet
     - restart kube-proxy
+
+- name: 立即触发重启相关服务
+  meta: flush_handlers
 
 - name: 启动k8s node组件
   systemd:

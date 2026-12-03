@@ -4,3 +4,17 @@
     state: restarted
     enabled: true
     daemon_reload: true
+
+- name: start etcd
+  service:
+    name: etcd
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: stop etcd
+  service:
+    name: etcd
+    state: stopped
+    enabled: true
+    daemon_reload: true

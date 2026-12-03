@@ -65,19 +65,34 @@
     - ca.pem
     - server.pem
     - server-key.pem
-  notify: restart etcd
+  notify:
+    - stop etcd
+    - start etcd
+
+- name: 立即触发重启 etcd
+  meta: flush_handlers
 
 - name: 分发etcd配置文件
   template:
     src: etcd.conf.j2
     dest: "{{ etcd_work_dir }}/cfg/etcd.conf"
-  notify: restart etcd
+  notify:
+    - stop etcd
+    - start etcd
+
+- name: 立即触发重启 etcd
+  meta: flush_handlers
 
 - name: 分发service文件
   template:
     src: etcd.service.j2
     dest: /lib/systemd/system/etcd.service
-  notify: restart etcd
+  notify:
+    - stop etcd
+    - start etcd
+
+- name: 立即触发重启 etcd
+  meta: flush_handlers
 
 - name: 启动etcd
   systemd:

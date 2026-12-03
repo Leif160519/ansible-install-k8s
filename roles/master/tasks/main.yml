@@ -66,6 +66,9 @@
     - restart kube-controller-manager
     - restart kube-scheduler
 
+- name: 立即触发重启相关服务
+  meta: flush_handlers
+
 - name: 分发etcd证书
   copy:
     src: "etcd_cert/{{ item }}"
@@ -76,6 +79,9 @@
     - server-key.pem
   notify:
     - restart kube-apiserver
+
+- name: 立即触发重启相关服务
+  meta: flush_handlers
 
 - name: 分发token文件
   copy:
@@ -102,6 +108,9 @@
     - restart kube-controller-manager
     - restart kube-scheduler
 
+- name: 立即触发重启相关服务
+  meta: flush_handlers
+
 - name: 分发service文件
   template:
     src: "{{ item }}"
@@ -114,6 +123,9 @@
     - restart kube-apiserver
     - restart kube-controller-manager
     - restart kube-scheduler
+
+- name: 立即触发重启相关服务
+  meta: flush_handlers
 
 - name: 启动k8s master组件
   systemd:
