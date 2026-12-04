@@ -1,16 +1,27 @@
 # 确保执行ansible的节点，添加了master节点的host记录
-- name: 定义节点ROLES属性
+- name: 定义主节点ROLES属性
   shell: |
     kubectl label nodes "{{ node_name }}" node-role.kubernetes.io/master=
-  delegate_to: "{{ hostvars[groups['master'][0]]['node_name'] }}"
+  delegate_to: "{{ groups['master'][0] }}"
   failed_when: false
   ignore_errors: true
-  when: node_name is match "master"
+  when: inventory_hostname in groups['master']
 
-- name: 定义节点ROLES属性
+- name: 定义从节点ROLES属性
   shell: |
     kubectl label nodes "{{ node_name }}" node-role.kubernetes.io/worker=
-  delegate_to: "{{ hostvars[groups['master'][0]]['node_name'] }}"
+  delegate_to: "{{ groups['master'][0] }}"
   failed_when: false
   ignore_errors: true
-  when: not (node_name is match "master")
+  when: inventory_hostname not in groups['master']
+
+- name: 查询节点信息
+  shell: kubectl get node
+  register: k8s_info
+  delegate_to: "{{ groups['master'][0] }}"
+  run_once: true
+
+- name: 打印节点信息
+  debug:
+    msg: "{{ k8s_info.stdout_lines }}"
+  run_once: true
